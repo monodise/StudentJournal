@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Занятия — Журнал студентов</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5f8;
+            color: #263238;
+        }
+
+        header {
+            background: #263b5b;
+            color: white;
+            padding: 24px 40px;
+        }
+
+        header h1 { margin: 0 0 8px; }
+        header p { margin: 0; color: #d7e0ee; }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 16px 40px;
+            background: white;
+            border-bottom: 1px solid #ddd;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #263b5b;
+            padding: 10px 14px;
+            border-radius: 6px;
+        }
+
+        nav a.active, nav a:hover {
+            background: #e8eef7;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .panel {
+            background: white;
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #0000000a;
+            margin-bottom: 24px;
+        }
+
+        .panel h2 { margin-top: 0; }
+
+        input, button {
+            padding: 12px;
+            margin: 6px 8px 6px 0;
+            border: 1px solid #d5dce5;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        input { max-width: 100%; }
+
+        button {
+            background: #263b5b;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover { background: #354f76; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #e5e9ef;
+            text-align: left;
+        }
+
+        th { background: #f7f9fc; }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #687789;
+        }
+
+        @media (max-width: 600px) {
+            header { padding: 22px; }
+            nav { padding: 12px; }
+            .panel { padding: 16px; }
+            .table-wrap { overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Журнал студентов</h1>
+        <p>Учёт посещаемости и успеваемости</p>
+    </header>
+
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/students">Студенты</a>
+        <a class="active" href="/lessons">Занятия</a>
+        <a href="/attendance">Посещаемость</a>
+        <a href="/grades">Успеваемость</a>
+        <a href="/reports">Отчёты</a>
+    </nav>
+
+    <main>
+        <h2>Учебные занятия</h2>
+        <p>Добавление и просмотр занятий учебного процесса.</p>
+
+        <section class="panel">
+            <h2>Добавить занятие</h2>
+
+            <form method="POST">
+                <div>
+                    <label for="subject">Название предмета</label><br>
+                    <input id="subject" type="text" name="subject"
+                           placeholder="Например, Python" required>
+                </div>
+
+                <div>
+                    <label for="lesson_date">Дата занятия</label><br>
+                    <input id="lesson_date" type="date"
+                           name="lesson_date" required>
+                </div>
+
+                <div>
+                    <label for="teacher">Преподаватель</label><br>
+                    <input id="teacher" type="text" name="teacher"
+                           placeholder="ФИО преподавателя">
+                </div>
+
+                <button type="submit">Добавить занятие</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Список занятий</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Дата</th>
+                            <th>Предмет</th>
+                            <th>Преподаватель</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for lesson in lessons %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ lesson.lesson_date }}</td>
+                            <td>{{ lesson.subject }}</td>
+                            <td>{{ lesson.teacher or "Не указан" }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4">Занятия пока не добавлены.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Абдрахманов Алишер · Учёт посещаемости и успеваемости студентов
+    </footer>
+</body>
+</html>
