@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
 from pathlib import Path
-app = Flask(__name__)
+app = Flask(__name__, template_folder='.')
 
 DATABASE = Path(__file__).with_name("students.db")
 
