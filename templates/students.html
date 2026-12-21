@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Студенты — Журнал студентов</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5f8;
+            color: #263238;
+        }
+
+        header {
+            background: #263b5b;
+            color: white;
+            padding: 24px 40px;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        header p {
+            margin: 0;
+            color: #d7e0ee;
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 16px 40px;
+            background: white;
+            border-bottom: 1px solid #ddd;
+        }
+
+        nav a {
+            color: #263b5b;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 6px;
+        }
+
+        nav a.active,
+        nav a:hover {
+            background: #e8eef7;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .panel {
+            background: white;
+            padding: 24px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px #0000000a;
+        }
+
+        form.add-form {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 12px;
+        }
+
+        input, button {
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input {
+            border: 1px solid #ccd4df;
+            min-width: 0;
+        }
+
+        button {
+            border: none;
+            background: #263b5b;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #354f76;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #e5e9ef;
+            text-align: left;
+        }
+
+        th {
+            background: #f7f9fc;
+        }
+
+        .delete-button {
+            background: #a83232;
+            padding: 8px 12px;
+        }
+
+        .delete-button:hover {
+            background: #812525;
+        }
+
+        .empty {
+            color: #687789;
+            text-align: center;
+            padding: 24px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 22px;
+            }
+
+            form.add-form {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Журнал студентов</h1>
+        <p>Управление студентами и учебными группами</p>
+    </header>
+
+    
+<nav class="navbar">
+    <a href="/">Главная</a>
+    <a href="/students">Студенты</a>
+    <a href="/lessons">Занятия</a>
+    <a href="/attendance">Посещаемость</a>
+    <a href="/grades">Успеваемость</a>
+    <a href="/reports">Отчёты</a>
+    </nav>
+
+    <main>
+        <h2>Список студентов</h2>
+
+        <section class="panel">
+            <h3>Добавить студента</h3>
+
+            <form class="add-form" method="POST">
+                <input
+                    type="text"
+                    name="full_name"
+                    placeholder="Фамилия, имя, отчество"
+                    maxlength="150"
+                    required
+                >
+
+                <input
+                    type="text"
+                    name="group_name"
+                    placeholder="Например, ПО-22"
+                    maxlength="50"
+                >
+
+                <button type="submit">Добавить</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h3>Зарегистрированные студенты</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>ФИО студента</th>
+                        <th>Учебная группа</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ student.full_name }}</td>
+                        <td>{{ student.group_name or "Не указана" }}</td>
+                        <td>
+                            <form
+                                method="POST"
+                                action="/students/delete/{{ student.id }}"
+                                onsubmit="return confirm('Удалить этого студента?')"
+                            >
+                                <button class="delete-button" type="submit">
+                                    Удалить
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="empty">
+                            Студенты пока не добавлены.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>
